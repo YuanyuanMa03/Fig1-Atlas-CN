@@ -16,7 +16,7 @@
 
 ## Design your Figure 1
 
-Open Claude Code or Codex in the folder that holds your draft and paste this. Notes or a one-paragraph idea work too.
+In Claude Code or Codex, sent your drafts:
 
 ```text
 I'm writing a paper and need a Figure 1.
@@ -33,8 +33,6 @@ The agent then:
 2. **Searches the atlas** for figures that make that kind of claim, and looks at them.
 3. **Shows you 3 to 5 templates**, each with a link, why it fits, and what goes in each panel for your paper.
 4. **Drafts the figure** you pick, in TikZ, matplotlib, SVG or slides.
-
-No API key and no packages: the search is plain Python over a text index.
 
 ## Example: a draft to a figure
 
