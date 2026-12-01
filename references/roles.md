@@ -1,42 +1,42 @@
-# Figure 1 roles (v1)
+# Figure 1 八大叙事角色定义（v1 中文版）
 
-A Figure 1 is classified by **what it argues**, not what it is about. Every figure gets exactly one
-primary `role` (and optionally one `role2` when a figure clearly does two jobs). Use the role to
-find templates that make the same *kind* of argument as your paper, across topics.
+每张 Figure 1 均按**它所做的论证**而非研究主题分类，拥有唯一主角色 `role`（若同时承担两种明显功能，则附加次角色 `role2`）。请先按角色、再按主题跨领域寻找最佳版式模板。
 
-| role | The figure argues… | Typical look | Pick it for papers that… |
-|---|---|---|---|
-| `pipeline` | Here is how our method works, step by step | boxes and arrows left→right, stages, data flowing through modules | propose a method whose novelty is the procedure |
-| `prior-vs-ours` | Existing approaches do X; we do Y | two or more side-by-side panels, "(a) prior / (b) ours", contrast colors, ✗ vs ✓ | improve on a known approach and need the reader to see the difference at a glance |
-| `before-after` | Input or baseline output vs. our output | image/sample grids, input → output, baseline row vs. ours row | fix a visible failure (artifacts, hallucination, wrong answer) |
-| `teaser-result` | Look at this headline result or sample quality | a big scatter / bar / Pareto plot with "ours" highlighted, or a gallery of samples | have one number or a gallery that sells the paper |
-| `problem-setup` | Here is the task or failure mode we address | an illustrative example of the problem, a dialogue, an annotated failure case | introduce a new task, threat model or failure mode |
-| `concept` | Here is the intuition, as a cartoon or geometric picture | abstract geometry, distributions, loss landscapes, toy 2-D sketches | have a theoretical or conceptual core idea |
-| `overview-framework` | Here are the parts of a system or benchmark and how they fit | hub-and-spoke or grid of components, taxonomy trees, benchmark task mosaics | introduce a benchmark, dataset, survey/position or multi-part system |
-| `analysis-finding` | We found this phenomenon | plots of an empirical trend, scaling curves, attention maps showing a surprise | are empirical/analysis papers whose contribution is an observation |
+| 角色（role） | 中文名 | 这张图在论证什么 | 典型视觉特征 | 适用论文类型 |
+|---|---|---|---|---|
+| `pipeline` | 方法流程 | 逐步展示我们的方法如何工作 | 从左到右的方框与箭头、多阶段流程、数据在模块间流转 | 创新点在于整体流程与步骤设计的方法类论文 |
+| `prior-vs-ours` | 已有方法 vs. 本文 | 已有方法做 X，我们做 Y | 左右/上下并列面板、“(a) 已有 / (b) 本文”、对比色、✗ 与 ✓ | 在已知范式上做出关键改进，需要一眼看出差异 |
+| `before-after` | 前后效果对比 | 输入或基线输出 vs. 本文输出 | 样本网格、输入→输出对照、基线行 vs. 本文行 | 解决肉眼可见的缺陷（伪影、幻觉、错误答案等） |
+| `teaser-result` | 核心结果展示 | 亮出最具说服力的核心指标或样本效果 | 高亮“本文”的大型散点/柱状/帕累托图，或生成样本画廊 | 有一组极具冲击力的核心数字或视觉效果直接“卖”出论文 |
+| `problem-setup` | 问题定义与痛点 | 我们要解决的任务或失败模式 | 问题具体示例、对话/交互流程、标注出错位置的失败案例 | 提出全新任务、威胁模型或揭示既有系统失败模式 |
+| `concept` | 核心概念直觉 | 用示意图或几何直觉讲清核心思想 | 抽象几何、概率分布、损失地形图、二维玩具示意图 | 拥有理论或概念层面的核心洞见 |
+| `overview-framework` | 系统/基准总览 | 系统或基准的各组成部分及其关系 | 辐射状结构、组件网格、分类树、基准任务拼图 | 发布基准测试、数据集、综述或多模块系统 |
+| `analysis-finding` | 实证分析发现 | 我们发现了这一经验现象 | 实证趋势曲线、缩放定律、揭示意外规律的注意力热力图 | 以实证分析与新发现为核心贡献的论文 |
 
-## Disambiguation rules
-* Method diagram **with** a small "prior" inset → `pipeline` unless the contrast is the main visual weight.
-* A results plot used to show *our* method winning → `teaser-result`; a plot used to show a *phenomenon* → `analysis-finding`.
-* Benchmark/dataset papers → `overview-framework` unless the figure is a single example of the task (`problem-setup`).
-* Cartoon of an idea with no concrete modules → `concept`; with concrete modules/data flow → `pipeline`.
+## 角色辨析规则
+* **方法流程图附带一个很小的“已有方法”小窗** → 归为 `pipeline`，除非两者对比占据主要视觉权重（此时归 `prior-vs-ours`）。
+* **用来证明“本文方法赢了”的结果图** → `teaser-result`；**用来揭示某种普遍规律或现象的图表** → `analysis-finding`。
+* **基准/数据集论文** → 默认 `overview-framework`，除非整张图只展示单个任务示例（此时归 `problem-setup`）。
+* **没有具体模块的抽象概念漫画** → `concept`；**包含具体模块与数据流的示意图** → `pipeline`。
 
-## Layout vocabulary
-`layout` is a short free-text phrase, e.g. "2 panels, left-to-right, math under arrows",
-"3x4 image grid, rows = methods", "single scatter plot, ours highlighted top-left",
-"top: pipeline strip; bottom: results bar chart".
+## 版式描述（Layout）示例
+`layout` 为简短自由文本，例如：
+- `"2 panels, left-to-right, math under arrows"`（左右双面板，箭头下方配公式）
+- `"3x4 image grid, rows = methods"`（3×4 图像网格，每行代表一个方法）
+- `"single scatter plot, ours highlighted top-left"`（单张散点图，本文方法高亮于左上角）
+- `"top: pipeline strip; bottom: results bar chart"`（上方为方法流程条，下方为结果柱状图）
 
-## Style tags
-`minimal`, `icon-heavy`, `math-heavy`, `photo/real data`, `plot`, `text-heavy`, `colorful`, `3d-render`, `screenshot`.
+## 视觉风格标签（Style tags）
+`minimal`（极简）、`icon-heavy`（图标丰富）、`math-heavy`（公式密集）、`photo/real data`（真实图像/数据）、`plot`（数据图表）、`text-heavy`（文字密集）、`colorful`（色彩丰富）、`3d-render`（3D 渲染）、`screenshot`（界面截图）。
 
-## Examples
-Highest-confidence examples from the trial set (ICLR 2026). `python scripts/show.py <id>` for details.
+## 高置信度示例（ICLR 2026）
+可用 `python3 scripts/show.py <id>` 查看详情：
 
-* `pipeline`: `iclr26-0847` (Token-Based Audio Inpainting via Discrete Diffusion); `iclr26-4036` (FlexiCodec: A Dynamic Neural Audio Codec for Low Frame Rates); `iclr26-4565` (TangoFlux: Super Fast and Faithful Text to Audio Generation …)
-* `prior-vs-ours`: `iclr26-0748` (Presenting a Paper is an Art: Self-Improvement Aesthetic Age…); `iclr26-0660` (ReDDiT: Rehashing Noise for Discrete Visual Generation); `iclr26-0996` (VITA: Vision-to-Action Flow Matching Policy)
-* `before-after`: `iclr26-1810` (MotionWeaver: Holistic 4D-Anchored Framework for Multi-Human…); `iclr26-2284` (Free Lunch for Stabilizing Rectified Flow Inversion); `iclr26-2783` (VSF: Simple, Efficient, and Effective Negative Guidance in F…)
-* `teaser-result`: `iclr26-0555` (One-Step Flow Q-Learning: Addressing the Diffusion Policy Bo…); `iclr26-4768` (Diffusion LLMs Can Do Faster-Than-AR Inference via Discrete …); `iclr26-0115` (SPG: Sandwiched Policy Gradient for Masked Diffusion Languag…)
-* `problem-setup`: `iclr26-5152` (Meta-Adaptive Prompt Distillation for Few-Shot Visual Questi…); `iclr26-0765` (A Scalable Distributed Framework for Multimodal GigaVoxel Im…); `iclr26-1141` (Vision Language Models are Biased)
-* `concept`: `iclr26-2934` (Entropic Confinement and Mode Connectivity in Overparameteri…); `iclr26-3992` (On the Design of One-step Diffusion via Shortcutting Flow Pa…); `iclr26-4968` (ADEPT: Continual Pretraining via Adaptive Expansion and Dyna…)
-* `overview-framework`: `iclr26-4396` (NExT-OMNI: Towards Any-to-Any Omnimodal Foundation Models wi…); `iclr26-1545` (WARC-Bench: Web Archive based Benchmark for GUI Subtask Exec…); `iclr26-3627` (Spatial Reasoning with Vision-Language Models in Ego-Centric…)
-* `analysis-finding`: `iclr26-2014` (CollectiveKV: Decoupling and Sharing Collaborative Informati…); `iclr26-3007` (Scale-wise Distillation of Diffusion Models); `iclr26-3461` (SparseD: Sparse Attention for Diffusion Language Models)
+* `pipeline`：`iclr26-0847`、`iclr26-4036`、`iclr26-4565`
+* `prior-vs-ours`：`iclr26-0748`、`iclr26-0660`、`iclr26-0996`
+* `before-after`：`iclr26-1810`、`iclr26-2284`、`iclr26-2783`
+* `teaser-result`：`iclr26-0555`、`iclr26-4768`、`iclr26-0115`
+* `problem-setup`：`iclr26-5152`、`iclr26-0765`、`iclr26-1141`
+* `concept`：`iclr26-2934`、`iclr26-3992`、`iclr26-4968`
+* `overview-framework`：`iclr26-4396`、`iclr26-1545`、`iclr26-3627`
+* `analysis-finding`：`iclr26-2014`、`iclr26-3007`、`iclr26-3461`

@@ -1,18 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Use it with an agent · Fig1 Atlas</title>
-<meta name="description" content="Figure 1s from accepted ICLR, ICML and NeurIPS 2026 papers, filed by what each figure argues. Find one that makes your paper's argument and borrow its layout.">
-<meta property="og:title" content="Fig1 Atlas">
-<meta property="og:description" content="Figure 1s from accepted ICLR, ICML and NeurIPS 2026 papers, filed by what each figure argues. Find one that makes your paper's argument and borrow its layout.">
-<meta property="og:image" content="https://pengzhangzhi.github.io/Fig1-Atlas/og.png">
-<meta property="og:url" content="https://pengzhangzhi.github.io/Fig1-Atlas/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<title>配合 AI Agent 使用 · Fig1 Atlas 中文版</title>
+<meta name="description" content="如何在 Claude Code、Codex、Cursor、Trae、ZCode 等 AI 编程助手中使用 Fig1 Atlas 自动设计论文 Figure 1。">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%231a1b1a%22/%3E%3Crect x=%223%22 y=%224%22 width=%2210%22 height=%226%22 fill=%22%23fff%22/%3E%3Crect x=%223%22 y=%2211%22 width=%226%22 height=%221.6%22 fill=%22%23ffe45c%22/%3E%3C/svg%3E">
 </head>
@@ -20,34 +12,45 @@
 <div class="wrap">
 <div id="top"></div>
 <main class="doc">
-<h1>Design your Figure 1 with a coding agent</h1>
-<p class="lede">Open Claude Code or Codex in the folder that holds your draft and paste this. Notes or a one-paragraph idea work too.</p>
+<h1>用 AI 编程助手设计你的论文 Figure 1</h1>
+<p class="lede">在存放论文草稿的目录中打开 Claude Code、Codex、Cursor、Trae、ZCode 或其他支持命令行的 Agent，粘贴下方提示词即可开始（一段摘要或几行方法笔记也可以）。</p>
 <div class="prompt" id="prompt"></div>
 
-<h2>What the agent does</h2>
+<h2>Agent 会自动完成什么</h2>
 <ol class="steps">
-<li><b>Reads your draft</b> and writes down the one claim Figure 1 has to make, and which of the <a href="roles.html">eight roles</a> that is.</li>
-<li><b>Searches the atlas</b> by role and tags, reads the shortlisted entries and looks at the figures themselves.</li>
-<li><b>Shows you three to five templates</b> from accepted papers, each with a link, the reason it fits, and what would go in each panel for your paper. It recommends one.</li>
-<li><b>Drafts the figure</b> once you pick, in the format you work in: TikZ, matplotlib, SVG or slides.</li>
+<li><b>提炼核心主张</b>：阅读你的草稿，写出一句话说明 Figure 1 必须论证的核心观点，并从<a href="roles.html">八大叙事角色</a>中选出最匹配的 1-2 类。</li>
+<li><b>多路检索图谱</b>：按角色 + 主题、纯主题、跨领域同角色三条路线检索，读取候选元数据并查看原图（国内自动走 <code>hf-mirror.com</code> 镜像）。</li>
+<li><b>给出 3-5 个模板与首推方案</b>：列出每篇参考论文的链接、契合原因，以及你的论文内容如何填入各个子面板，最后给出推荐方案与 ASCII 草图。</li>
+<li><b>绘制可编辑图稿</b>：等你拍板后，用你习惯的工具（TikZ、matplotlib、SVG 或幻灯片）生成可直接修改的 Figure 1。</li>
 </ol>
-<p>The search is plain Python over a text index. It needs no API key and no extra packages.</p>
+<p>全部检索脚本仅依赖 Python 标准库，无需 API Key，也不需要安装额外第三方包。</p>
 
-<h2>Install it as a skill</h2>
-<p>If you write papers often, keep the atlas as a Claude Code skill. After this, “design my Figure 1” is enough.</p>
-<pre><code>git clone https://github.com/pengzhangzhi/Fig1-Atlas ~/.claude/skills/fig1-atlas</code></pre>
+<h2>安装为长期 Skill（一次配置，随时调用）</h2>
+<p>如果你经常写论文，可以将本仓库直接浅克隆到对应工具的 Skills 目录，之后只需说「帮我设计 Figure 1」即可触发：</p>
+<pre><code># Claude Code（将下方路径替换为你的汉化仓库地址）
+git clone --depth 1 &lt;你的 Fig1-Atlas-CN 仓库地址&gt; ~/.claude/skills/fig1-atlas-cn
 
-<h2>Agents without a shell</h2>
-<p>A chat assistant that can browse but cannot run code can start from <a href="llms.txt">llms.txt</a>. It explains how to filter <a href="index.json">index.json</a> and open one entry as <code>p/&lt;id&gt;.json</code>.</p>
+# ZCode / 通用 Agent Skills 目录
+git clone --depth 1 &lt;你的 Fig1-Atlas-CN 仓库地址&gt; ~/.zcode/skills/fig1-atlas-cn</code></pre>
 
-<h2>Search it yourself</h2>
-<pre><code>python3 scripts/search.py --role prior-vs-ours --tags one-step,distillation --limit 30
-python3 scripts/search.py --role pipeline,concept --q "teacher student"
+<h2>国内网络加速与镜像说明</h2>
+<p>下载 Hugging Face 托管的论文原图时，脚本支持 <code>--mirror</code> 参数或环境变量 <code>HF_ENDPOINT=https://hf-mirror.com</code>；即使不传参数，直连超时也会自动回退到国内镜像。</p>
+
+<h2>没有终端的对话式 AI</h2>
+<p>如果使用的网页聊天助手只能浏览网页而无法执行命令行，可以直接让它阅读 <a href="llms.txt">llms.txt</a>，按指引读取 <a href="index.json">index.json</a> 与单篇元数据 <code>p/&lt;id&gt;.json</code>。</p>
+
+<h2>手动命令行检索（支持中文关键词与中文角色）</h2>
+<pre><code># 支持中英文角色与关键词
+python3 scripts/search.py --role 对比 --tags 单步,蒸馏 --hosted --limit 20
+python3 scripts/search.py --role prior-vs-ours --q "扩散 自纠正" --limit 20
+
+# 查看单篇完整元数据（同时输出原图与国内镜像地址）
 python3 scripts/show.py iclr26-0566 iclr26-0516
-python3 scripts/fetch_fig.py iclr26-0566</code></pre>
-<p>The first two list matching figures as id, venue, role, title and claim. <code>show.py</code> prints the full entry. <code>fetch_fig.py</code> downloads the image.</p>
+
+# 下载原图（加 --mirror 强制走国内镜像）
+python3 scripts/fetch_fig.py --mirror iclr26-0566</code></pre>
 </main>
-<noscript><p>This site needs JavaScript to load the figures. The same data and an agent workflow are in the <a href="https://github.com/pengzhangzhi/Fig1-Atlas">GitHub repo</a>.</p></noscript>
+<noscript><p>本页面需要启用 JavaScript 以加载交互功能。</p></noscript>
 <div id="foot"></div>
 </div>
 <script src="app.js"></script>

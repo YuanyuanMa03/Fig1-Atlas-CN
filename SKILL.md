@@ -1,76 +1,62 @@
 ---
-name: fig1-atlas
-description: Find Figure 1 templates for an ML paper being written. Searches a library of Figure 1s from accepted ICLR, ICML and NeurIPS 2026 papers by what the figure argues (its rhetorical role) rather than by topic, then proposes 3-5 concrete layouts mapped onto the user's content and drafts the one the user picks. Use when the user asks to design, sketch, plan or find inspiration/templates for a Figure 1, teaser figure, or overview/method figure of a paper.
+name: fig1-atlas-cn
+description: 为正在撰写的机器学习论文寻找并设计 Figure 1（首图/概览图）模板。从 17,563 张 ICLR / ICML / NeurIPS 2026 录用论文的 Figure 1 中按「图在论证什么」（叙事角色）而非主题检索，给出 3-5 套具体版式映射方案，并在用户选定后绘制可编辑图稿。适用于用户要求设计、构思、规划或绘制论文 Figure 1、teaser 图、方法总览图时使用。
 ---
 
-# Fig1 Atlas: find Figure 1 templates
+# Fig1 Atlas 中文版：论文 Figure 1 设计工作流
 
-Each Figure 1 in the library is annotated with its **role** (what kind of argument it makes),
-a one-sentence **claim**, its **layout**, **tags**, **style** and an 80-150 word written **description**.
-Retrieve by role first, topic second: a one-step discrete generation paper should see consistency-model
-and distillation Figure 1s ("many steps → one step"), not just other discrete diffusion papers.
+图谱中每张 Figure 1 都标注了 **role（叙事角色）**、一句话 **claim（核心主张）**、**layout（版式结构）**、**tags（标签）**、**style（视觉风格）** 以及 80-150 词的书面 **description（画面描述）**。
+核心原则：**角色优先，主题其次**——例如一篇做单步离散生成的论文，应参考图像蒸馏中论证「多步 → 单步」的 Figure 1，而不必局限于同领域论文。
 
-All commands run from the repo root with `python3` (standard library only, no API keys).
-If the repo is not cloned, the scripts fall back to the website data automatically.
+所有命令均在仓库根目录使用 `python3` 运行（仅依赖标准库，无需 API Key）。
+国内网络环境下，下载图片请优先加 `--mirror`（或设置 `HF_ENDPOINT=https://hf-mirror.com`），直连失败也会自动回退国内镜像。
 
-## Workflow
+## 六步工作流
 
-1. **Decide what Figure 1 must argue.** Read the user's draft, method or idea. Write two lines:
-   (a) the single claim Figure 1 must make, (b) one or two candidate roles from the table below.
-   If the paper has several contributions (e.g. an objective, a benchmark and a decoding result), pick the one
-   the title/abstract leads with for Figure 1; the others can become insets.
-   Also list 3-5 tags: a few *argument-level* words (`one-step`, `distillation`, `efficiency`, `failure-mode`,
-   `scaling`, `unification`) plus 1-2 *topic* words. `python3 scripts/search.py --list-tags <substr>` shows the
-   real tag vocabulary (e.g. `--list-tags step` → one-step, few-step, few-step-generation, …).
+1. **明确 Figure 1 的核心论证**。阅读用户草稿、摘要或方法笔记，写出两行结论：
+   (a) Figure 1 必须证明的唯一核心主张；
+   (b) 从下表选出 1-2 个候选角色（`role`）。
+   若论文有多个贡献点，以标题和摘要最先强调的主线作为 Figure 1 主体，其余贡献可作为角落小图（inset）。
+   同时列出 3-5 个检索词：几个*论证级*词（如 `one-step`、`distillation`、`efficiency`、`failure-mode`、`scaling`、`unification`）加上 1-2 个*主题*词。可用 `python3 scripts/search.py --list-tags <子串>` 查看真实标签词表。
 
-2. **Search** — run these three kinds of query (each prints `id | venue tier | role | title | claim`):
+2. **三路检索**（脚本支持中英文关键词与中文角色别名，每行输出 `id | venue tier | role | title | claim`）：
    ```bash
-   # a) role + topic: same argument, related subject (the main shortlist)
+   # a) 角色 + 主题：同论证逻辑、相关主题（主力候选）
    python3 scripts/search.py --role prior-vs-ours,concept --tags one-step,distillation,discrete --limit 30
-   # b) topic only: closest papers regardless of how their figure argues (catches role mislabels)
+   # 也支持直接用中文角色和中文词：
+   python3 scripts/search.py --role 对比,概念图 --q "单步 蒸馏 扩散" --limit 30
+
+   # b) 纯主题：不限角色找最接近的论文（防止角色漏标或误标）
    python3 scripts/search.py --tags self-correction,remasking --q "remask wrong tokens" --limit 20
-   # c) role only, cross-topic: the same kind of figure from any field (layout ideas)
+
+   # c) 跨领域同角色：不限主题找同种论证的高质量版式灵感
    python3 scripts/search.py --role prior-vs-ours --role-only --hosted --limit 40
    ```
-   With `--tags`/`--q` a paper must match at least one of them. `--hosted` keeps papers with downloadable
-   images, `--venue`/`--tier` filter, `--roles` prints role and venue counts (check coverage first).
+   常用参数：`--hosted` 仅保留有托管图片的条目；`--venue` / `--tier` 过滤会议与等级；`--roles` 查看覆盖统计；`--json` 输出 JSON。
 
-3. **Read the shortlist.** `python3 scripts/show.py <id> <id> ...` prints description, caption, layout and
-   links. Cut to about 8 candidates whose *argument and layout* would fit the user's claim.
+3. **精读候选元数据**。运行 `python3 scripts/show.py <id1> <id2> ...` 阅读 `description`、`caption`、`layout` 与链接，筛选出约 8 篇论证与版式最契合的候选。
 
-4. **Look at the figures.** `python3 scripts/fetch_fig.py <ids> [--out DIR]` downloads hosted images (default
-   `<system temp>/fig1_atlas_figs/`, outside the repo) and prints each path; view them. Papers marked
-   `[text-only]` have no hosted image (license): open the arXiv link if you can browse (the figure page is
-   printed), otherwise judge from the description. Close prior work makes a weak template to copy: say so.
+4. **拉取并审阅原图**。运行 `python3 scripts/fetch_fig.py --mirror <ids> [--out DIR]` 下载开源托管图片（默认保存到 `<系统临时目录>/fig1_atlas_figs/`，不污染仓库），逐一查看图片内容。标记 `[仅文本]` 的论文无托管图，可打开 arXiv/PDF 链接（输出中会标注 Figure 1 所在页码）或根据 `description` 判断。**注意**：与用户工作高度撞车的直接竞品不适合照搬其版式，需明确提醒用户。
 
-5. **Return 3-5 templates.** For each:
-   - paper title, venue, link (arXiv or OpenReview), and the image path if fetched
-   - why it fits: which argument it makes and why that is the user's argument too
-   - a mapping sketch: what goes in each panel/region for the user's paper (concrete labels, arrows, plots)
-   End with **one recommended pick** and why, with a rough ASCII sketch of that layout filled with the user's content.
-   Then stop and let the user choose.
+5. **返回 3-5 套模板与首推方案**。每套模板包含：
+   - 论文标题、会议、链接（arXiv 或 OpenReview）以及本地图片路径（若已下载）
+   - 契合理由：它论证了什么，为什么与用户论文的论证一致
+   - 逐面板映射：用户的具体内容（标签、箭头、曲线、模块）分别放在哪个区域
+   最后给出 **1 个首推方案**与理由，并画出一份填入用户内容的 ASCII 布局草图。**在此停下来等待用户选择**。
 
-6. **Draft the figure once the user picks.** Build it in the format they work in (TikZ, matplotlib, SVG, or a
-   slide; ask if the draft does not make it obvious) and keep it editable. Borrow the template's layout and
-   argument, never its artwork, and tell the user which paper the layout came from so they can credit it.
+6. **按用户选定方案绘制可编辑图稿**。使用用户偏好的格式（TikZ、matplotlib、SVG 或幻灯片；若不确定则先询问），保持代码/源文件清晰可改。**只借鉴版式与论证结构，绝不复用原图素材**，并告知用户借鉴来源以便致谢。
 
-## Roles
+## 八大叙事角色
 
-| role | the figure argues… |
-|---|---|
-| `pipeline` | here is how our method works, step by step |
-| `prior-vs-ours` | existing approaches do X; we do Y |
-| `before-after` | input or baseline output vs. our output |
-| `teaser-result` | look at this headline result or sample quality |
-| `problem-setup` | here is the task or failure mode we address |
-| `concept` | here is the intuition, as a cartoon or geometric picture |
-| `overview-framework` | here are the parts of a system or benchmark and how they fit |
-| `analysis-finding` | we found this phenomenon (empirical paper) |
+| role（英文 slug） | 中文名 | 这张图在论证什么 |
+|---|---|---|
+| `pipeline` | 方法流程 | 逐步展示我们的方法如何工作 |
+| `prior-vs-ours` | 已有方法 vs. 本文 | 已有方法做 X，我们做 Y |
+| `before-after` | 前后效果对比 | 输入或基线输出 vs. 本文输出 |
+| `teaser-result` | 核心结果展示 | 亮出最具说服力的核心指标或样本效果 |
+| `problem-setup` | 问题定义与痛点 | 我们要解决的任务或失败模式 |
+| `concept` | 核心概念直觉 | 用示意图或几何直觉讲清核心思想 |
+| `overview-framework` | 系统/基准总览 | 系统或基准的各组成部分及其关系 |
+| `analysis-finding` | 实证分析发现 | 我们发现了这一经验现象（实证分析类论文） |
 
-Definitions, disambiguation rules and example ids: [references/roles.md](references/roles.md).
-
-## Tips
-- Role choice matters most. Method papers whose novelty is a *contrast* with prior work → try `prior-vs-ours`
-  and `concept`, not only `pipeline`. Benchmarks → `overview-framework` or `problem-setup`.
-- Tags are free-form lowercase hyphenated words; partial word matches count, so `one-step` also hits `one-step-generation`.
-- Images are hosted only for openly licensed papers. Always cite the source paper when adapting a layout.
+完整定义、辨析规则与高置信度示例见 [references/roles.md](references/roles.md)。
