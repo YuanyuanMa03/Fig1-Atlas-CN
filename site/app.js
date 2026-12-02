@@ -1,7 +1,8 @@
 // Fig1 Atlas 中文版：前端图库与检索。一次加载 index.json，在浏览器端过滤。
 // 国内优化：默认支持 hf-mirror.com 镜像与自动回退、中文学术关键词扩展检索、深浅色主题切换。
-const UPSTREAM_REPO = "https://github.com/pengzhangzhi/Fig1-Atlas";
-const REPO = window.FIG1_ATLAS_REPO || UPSTREAM_REPO;
+const DEFAULT_REPO = "https://github.com/YuanyuanMa03/Fig1-Atlas-CN";
+const REPO = (window.FIG1_ATLAS_REPO || DEFAULT_REPO).replace(/\/+$/, "");
+const REPO_SLUG = REPO.replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "") || "YuanyuanMa03/Fig1-Atlas-CN";
 const HF_ORIGIN = "https://huggingface.co";
 const HF_MIRROR = "https://hf-mirror.com";
 
@@ -177,6 +178,31 @@ function expandSearchQuery(raw) {
 let INDEX = null;
 async function loadIndex() { if (!INDEX) INDEX = await (await fetch("index.json")).json(); return INDEX; }
 
+const GH_ICON = `<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>`;
+const STAR_ICON = `<svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>`;
+
+function hydrateStarCount() {
+  const els = document.querySelectorAll("[data-star-count]");
+  if (!els.length) return;
+  const key = "fig1_stars_" + REPO_SLUG;
+  const paint = n => {
+    if (typeof n !== "number" || !Number.isFinite(n)) return;
+    els.forEach(el => { el.textContent = num(n); el.hidden = false; });
+  };
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (cached && Date.now() - cached.t < 600000) { paint(cached.n); return; }
+  } catch {}
+  fetch(`https://api.github.com/repos/${REPO_SLUG}`, { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && typeof d.stargazers_count === "number") {
+        paint(d.stargazers_count);
+        try { sessionStorage.setItem(key, JSON.stringify({ n: d.stargazers_count, t: Date.now() })); } catch {}
+      }
+    }).catch(() => {});
+}
+
 function chrome(active) {
   const nav = [
     ["figures", "./", "图库浏览"],
@@ -184,18 +210,11 @@ function chrome(active) {
     ["example", "example.html", "实战回放"],
     ["use", "use.html", "配合 Agent 使用"],
   ];
-  const FAM = [
-    ["Fig1 Atlas", "./", "论文首图（Figure 1）"],
-    ["StoryAtlas", "https://pengzhangzhi.github.io/StoryAtlas/", "论文叙事与立意框架"],
-    ["ExperimentAtlas", "https://pengzhangzhi.github.io/ExperimentAtlas/", "如何设计实验验证主张"],
-    ["PlotAtlas", "https://pengzhangzhi.github.io/PlotAtlas/", "如何绘制实验结果图"],
-  ];
   const mirrorOn = useMirror();
   const darkOn = currentTheme() === "dark";
-  document.getElementById("top").outerHTML = `<header class="top"><div class="brandbox"><a class="brand" href="./">Fig1 Atlas 中文版</a>
-    <details class="family"><summary aria-label="Atlas 家族">Atlas 家族</summary><ul>${FAM.map(([n, u, d], i) => `<li${i === 0 ? ' class="here"' : ""}><a href="${u}"${i > 0 ? ' target="_blank" rel="noopener"' : ""}>${n}</a> <span>${d}</span></li>`).join("")}</ul></details></div><nav aria-label="主导航">
+  document.getElementById("top").outerHTML = `<header class="top"><div class="brandbox"><a class="brand" href="./">Fig1 Atlas 中文版</a></div><nav aria-label="主导航">
     ${nav.map(([k, h, t]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
-    <a href="${UPSTREAM_REPO}" target="_blank" rel="noopener">原版 GitHub</a>
+    <a class="starbtn" href="${esc(REPO)}" target="_blank" rel="noopener" title="访问 GitHub 仓库并点个 Star 支持">${GH_ICON}<span class="star-ic">${STAR_ICON}</span><span>Star 支持</span><span class="star-n" data-star-count hidden></span></a>
     <button type="button" class="toolbtn" id="mirror-btn" aria-pressed="${mirrorOn}" title="在国内镜像（hf-mirror.com）与直连 Hugging Face 之间切换">${mirrorOn ? "图片：国内镜像" : "图片：直连 HF"}</button>
     <button type="button" class="toolbtn" id="theme-btn" title="切换深色/浅色主题">${darkOn ? "浅色模式" : "深色模式"}</button></nav></header>`;
   document.getElementById("mirror-btn").onclick = () => {
@@ -204,8 +223,13 @@ function chrome(active) {
   };
   document.getElementById("theme-btn").onclick = toggleTheme;
   document.getElementById("foot").outerHTML = `<footer class="foot">
-    <p>致谢与说明：本项目改编并汉化自 <a href="${UPSTREAM_REPO}" target="_blank" rel="noopener">pengzhangzhi/Fig1-Atlas</a>（MIT 协议），针对中文开发者补充了国内图片镜像（hf-mirror.com）自动回退、中英文关键词检索与本土 AI 编程工具指南。</p>
-    <p>论文配图版权仍归原作者所有，仅托管开源协议（CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA）允许的图片；其余论文提供文字描述与原文链接。角色、主张与描述由模型生成，可能存在误差。本项目仅限非商业用途；如需移除或补充论文图，请前往 <a href="${UPSTREAM_REPO}/issues" target="_blank" rel="noopener">上游仓库提交 Issue</a>。</p></footer>`;
+    <p><strong>Fig1 Atlas 中文版</strong> · 开源仓库：<a href="${esc(REPO)}" target="_blank" rel="noopener">${esc(REPO_SLUG)}</a>（如果觉得有帮助，欢迎前往 GitHub 点个 Star ★）。内置国内图片镜像（hf-mirror.com）自动回退、中英文关键词检索与 AI 编程助手工作流。</p>
+    <p>论文配图版权仍归原论文作者所有，仅托管开源协议（CC BY / CC BY-SA / CC0 / CC BY-NC / CC BY-NC-SA）允许的图片；其余论文提供文字描述与原文链接。角色、主张与描述由模型生成，可能存在误差。本项目仅限非商业用途；如需移除或补充论文图，请前往 <a href="${esc(REPO)}/issues" target="_blank" rel="noopener">GitHub 仓库提交 Issue</a>。</p></footer>`;
+  const heroRepo = document.getElementById("hero-repo");
+  if (heroRepo) {
+    heroRepo.innerHTML = `<a class="repo-cta" href="${esc(REPO)}" target="_blank" rel="noopener">${GH_ICON}<span>${esc(REPO_SLUG)}</span><span class="cta-star">${STAR_ICON} 点赞 Star<b data-star-count hidden></b></span></a>`;
+  }
+  hydrateStarCount();
 }
 
 // 可一键复制的 Prompt 卡片，{{…}} 标出需要用户替换的占位符

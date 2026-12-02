@@ -6,13 +6,13 @@
 </p>
 
 <p align="center">
-  <a href="https://pengzhangzhi.github.io/Fig1-Atlas/"><img alt="原版在线图谱" src="https://img.shields.io/badge/原版在线图谱-Fig1%20Atlas-1a1b1a"></a>
+  <a href="https://yuanyuanma03.github.io/Fig1-Atlas-CN/"><img alt="中文版在线图谱" src="https://img.shields.io/badge/在线图谱-Fig1%20Atlas%20中文版-1a1b1a"></a>
   <a href="https://hf-mirror.com/datasets/fredzzp/fig1-atlas"><img alt="图片数据集（国内镜像）" src="https://img.shields.io/badge/图片数据集-hf--mirror-ffe45c"></a>
   <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent-SKILL.md-1a1b1a"></a>
 </p>
 
 <p align="center">
-  <a href="https://pengzhangzhi.github.io/Fig1-Atlas/"><img src="assets/site.png" alt="Fig1 Atlas 网页图库：按叙事角色与核心主张分类的顶会论文 Figure 1" width="900"></a>
+  <a href="https://yuanyuanma03.github.io/Fig1-Atlas-CN/"><img src="assets/site.png" alt="Fig1 Atlas 网页图库：按叙事角色与核心主张分类的顶会论文 Figure 1" width="900"></a>
 </p>
 
 > **致谢与改编声明**：本项目改编并汉化自 [@pengzhangzhi](https://github.com/pengzhangzhi) 开源的 [**Fig1-Atlas**](https://github.com/pengzhangzhi/Fig1-Atlas)（MIT 协议）。感谢原作者构建了如此高质量的顶会 Figure 1 语料与「按论证角色检索」的方法论，以及完整的 [Atlas 家族](https://github.com/pengzhangzhi/Fig1-Atlas#the-atlas-family)工具链。
@@ -82,10 +82,10 @@ Agent 将自动完成四步：
 
 ```bash
 # Claude Code
-git clone --depth 1 <本仓库地址> ~/.claude/skills/fig1-atlas-cn
+git clone --depth 1 https://github.com/YuanyuanMa03/Fig1-Atlas-CN ~/.claude/skills/fig1-atlas-cn
 
 # ZCode / 通用 Agent Skills
-git clone --depth 1 <本仓库地址> ~/.zcode/skills/fig1-atlas-cn
+git clone --depth 1 https://github.com/YuanyuanMa03/Fig1-Atlas-CN ~/.zcode/skills/fig1-atlas-cn
 ```
 
 ### 2. 手动命令行检索（仅依赖 Python 3 标准库，支持中文）

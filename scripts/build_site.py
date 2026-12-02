@@ -20,9 +20,14 @@ ap.add_argument("--bundle", action="store_true", help="预览构建：合并为�
 A = ap.parse_args()
 OUT = Path(A.out)
 _gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
-_default_repo = f"https://github.com/{_gh_repo}" if _gh_repo else "https://github.com/pengzhangzhi/Fig1-Atlas"
+_default_repo = f"https://github.com/{_gh_repo}" if _gh_repo else "https://github.com/YuanyuanMa03/Fig1-Atlas-CN"
+if _gh_repo and "/" in _gh_repo:
+    _owner, _name = _gh_repo.split("/", 1)
+    _default_site = f"https://{_owner.lower()}.github.io/{_name}"
+else:
+    _default_site = "https://yuanyuanma03.github.io/Fig1-Atlas-CN"
 REPO_URL = os.environ.get("FIG1_ATLAS_REPO", _default_repo).rstrip("/")
-SITE_URL = os.environ.get("FIG1_ATLAS_SITE", "https://pengzhangzhi.github.io/Fig1-Atlas").rstrip("/")
+SITE_URL = os.environ.get("FIG1_ATLAS_SITE", _default_site).rstrip("/")
 
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -65,13 +70,13 @@ if A.bundle:
     (OUT / "papers.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     shutil.rmtree(OUT / "p")
 (OUT / "index.json").write_text(json.dumps(recs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-(OUT / "llms.txt").write_text(f"""# Fig1 Atlas 中文版（基于 pengzhangzhi/Fig1-Atlas 汉化增强）
+(OUT / "llms.txt").write_text(f"""# Fig1 Atlas 中文版
 
 > 收录 ICLR / ICML / NeurIPS 2026 录用论文的 {len(recs)} 张 Figure 1，按「图在论证什么」（修辞角色）
 > 而非主题分类。每条包含 role、一句话 claim、layout、tags、style 与书面描述，帮助写论文时快速找到可借鉴的首图版式。
 
-仓库地址（推荐，含 SKILL.md 与中英双语检索脚本）：{REPO_URL}
-原版项目致谢：https://github.com/pengzhangzhi/Fig1-Atlas
+仓库地址（含 SKILL.md 与中英双语检索脚本）：{REPO_URL}
+在线图谱：{SITE_URL}/
 全量索引（JSON 数组）：{SITE_URL}/index.json
 单篇论文元数据：{SITE_URL}/p/<id>.json
 角色定义：{REPO_URL}/blob/main/references/roles.md

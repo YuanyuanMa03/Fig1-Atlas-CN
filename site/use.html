@@ -27,11 +27,11 @@
 
 <h2>安装为长期 Skill（一次配置，随时调用）</h2>
 <p>如果你经常写论文，可以将本仓库直接浅克隆到对应工具的 Skills 目录，之后只需说「帮我设计 Figure 1」即可触发：</p>
-<pre><code># Claude Code（将下方路径替换为你的汉化仓库地址）
-git clone --depth 1 &lt;你的 Fig1-Atlas-CN 仓库地址&gt; ~/.claude/skills/fig1-atlas-cn
+<pre><code># Claude Code
+git clone --depth 1 https://github.com/YuanyuanMa03/Fig1-Atlas-CN ~/.claude/skills/fig1-atlas-cn
 
 # ZCode / 通用 Agent Skills 目录
-git clone --depth 1 &lt;你的 Fig1-Atlas-CN 仓库地址&gt; ~/.zcode/skills/fig1-atlas-cn</code></pre>
+git clone --depth 1 https://github.com/YuanyuanMa03/Fig1-Atlas-CN ~/.zcode/skills/fig1-atlas-cn</code></pre>
 
 <h2>国内网络加速与镜像说明</h2>
 <p>下载 Hugging Face 托管的论文原图时，脚本支持 <code>--mirror</code> 参数或环境变量 <code>HF_ENDPOINT=https://hf-mirror.com</code>；即使不传参数，直连超时也会自动回退到国内镜像。</p>

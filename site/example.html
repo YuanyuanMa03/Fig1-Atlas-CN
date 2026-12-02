@@ -34,10 +34,10 @@ correcting tokens committed in the first 20% of steps.
 - ReMask: after each unmask step, compute per-token posterior confidence, re-mask bottom-k, continue.
 - Budget schedule: k_t decays linearly to 0; total NFE equal to baseline.
 </pre></div>
-<p class="under">一份极简草稿：一段摘要 + 三行方法笔记。<a href="https://github.com/pengzhangzhi/Fig1-Atlas/blob/main/examples/remask/draft.md" target="_blank" rel="noopener">查看 draft.md</a></p></div>
+<p class="under">一份极简草稿：一段摘要 + 三行方法笔记。<a href="https://github.com/YuanyuanMa03/Fig1-Atlas-CN/blob/main/examples/remask/draft.md" target="_blank" rel="noopener">查看 draft.md</a></p></div>
 <div><h2>最终拿到的成品</h2>
 <div class="plate"><img src="example/fig1_remask.png" alt="生成的 Figure 1：左右对比两个 token 网格，标准采样中错误 token 一直冻结，ReMask 则将其重掩码并修正，底部附带预算衰减条与核心指标。" width="2160" height="1035"></div>
-<p class="under">输出为可编辑的 matplotlib 脚本、矢量 PDF 与高清 PNG。<a href="https://github.com/pengzhangzhi/Fig1-Atlas/tree/main/examples/remask" target="_blank" rel="noopener">查看本次运行全部文件</a></p></div>
+<p class="under">输出为可编辑的 matplotlib 脚本、矢量 PDF 与高清 PNG。<a href="https://github.com/YuanyuanMa03/Fig1-Atlas-CN/tree/main/examples/remask" target="_blank" rel="noopener">查看本次运行全部文件</a></p></div>
 </section>
 
 <div class="replayhead"><h2>全流程回放</h2><button class="btn" type="button" id="play">逐步播放回放</button></div>
@@ -51,7 +51,7 @@ correcting tokens committed in the first 20% of steps.
 筛选 3 到 5 张与本文论证逻辑一致的顶会 Figure 1 模板，推荐其中一张并规划面板映射；等我选定后再出图。</pre></li>
 
 <li><h3><span>Agent</span> 获取图谱并阅读工作流说明</h3>
-<pre class="cmd">git clone --depth 1 https://github.com/pengzhangzhi/Fig1-Atlas
+<pre class="cmd">git clone --depth 1 https://github.com/YuanyuanMa03/Fig1-Atlas-CN
 cat SKILL.md references/roles.md</pre></li>
 
 <li><h3><span>Agent</span> 提炼这张 Figure 1 的核心论证</h3>

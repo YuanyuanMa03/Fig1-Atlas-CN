@@ -5,7 +5,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = os.environ.get("FIG1_ATLAS_SITE", "https://pengzhangzhi.github.io/Fig1-Atlas").rstrip("/")
+SITE = os.environ.get("FIG1_ATLAS_SITE", "https://yuanyuanma03.github.io/Fig1-Atlas-CN").rstrip("/")
 HF_ORIGIN = "https://huggingface.co"
 HF_MIRROR_DEFAULT = "https://hf-mirror.com"
 
